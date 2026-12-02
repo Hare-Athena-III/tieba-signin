@@ -23,9 +23,9 @@ echo.
 echo === 已获得管理员权限 ===
 echo.
 
-echo 注册任务：每天 11:00 + 开机时（SYSTEM 身份，开机后最多等 120 秒让网络就绪）
+echo 注册任务：每天 00:00 + 开机时（SYSTEM 身份，开机后最多等 120 秒让网络就绪）
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\scripts\install-task.ps1" -Time 11:00 -AtStartup -NetworkWait 120
+powershell -NoProfile -ExecutionPolicy Bypass -File "%HERE%\scripts\install-task.ps1" -Time 00:00 -AtStartup -NetworkWait 120
 if errorlevel 1 (
     echo.
     echo 注册失败，后面的试跑跳过。按任意键关闭...

@@ -126,7 +126,7 @@ python tieba_sign.py --delay 3 --json result.json
 
 用计划任务而不是常驻进程：不占前台窗口、开机后按点自己跑、崩了也不影响下次。
 
-**最省事的方式：双击 `install-task.cmd`。** 它会自己弹 UAC 提权，注册「每天 11:00 + 开机时」两个触发，装完立刻试跑一次并把结果打给你看。上面的时间、参数都能在文件里改。
+**最省事的方式：双击 `install-task.cmd`。** 它会自己弹 UAC 提权，注册「每天 00:00 + 开机时」两个触发，装完立刻试跑一次并把结果打给你看。上面的时间、参数都能在文件里改。
 
 想在命令行里精细控制：
 
@@ -135,10 +135,10 @@ python tieba_sign.py --delay 3 --json result.json
 python tieba_sign.py
 
 # 1) 先预览会注册成什么（不写任何东西）
-powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Time 11:00 -AtStartup -WhatIf
+powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Time 00:00 -AtStartup -WhatIf
 
-# 2) 真注册（需要管理员身份）：每天 11:00 + 开机自动跑
-powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Time 11:00 -AtStartup -NetworkWait 120
+# 2) 真注册（需要管理员身份）：每天 00:00 + 开机自动跑
+powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1 -Time 00:00 -AtStartup -NetworkWait 120
 
 # 3) 马上试跑一次，看日志
 Start-ScheduledTask -TaskName TiebaSign
