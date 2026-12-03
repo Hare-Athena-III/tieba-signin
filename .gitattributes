@@ -1,0 +1,4 @@
+# cmd.exe 只认 CRLF 换行的批处理文件：写成 LF 时，每行都会被当成一个
+# 独立的命令，满屏报「不是内部或外部命令」。*.ps1 不受影响，不必管。
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
